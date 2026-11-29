@@ -3,40 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Work | MOSAIC</title>
-  <meta name="description" content="MOSAIC: collaborative storytelling and comic creation for neurodivergent learners.">
-  <link rel="stylesheet" href="style.css">
+  <title>Our Work | Mosaic Cognition</title>
+  <meta name="description" content="The MOSAIC paper and poster.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%231A1715'/><text x='32' y='49' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='46' fill='%23F4ECD8'>M</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=202611282043">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <div class="inner">
-    <a class="site-name" href="index.html">MOSAIC</a>
-    <nav class="tabs" aria-label="Main">
-      <a href="index.html">Home</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mosaic Cognition home"><span class="brand-m" aria-hidden="true">M</span>Mosaic Cognition</a>
+    <nav aria-label="Main">
       <a href="work.html" aria-current="page">Our Work</a>
-      <a href="team.html">Team</a>
       <a href="news.html">News</a>
-      <a href="contact.html">Contact</a>
+      <a href="team.html">Team</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<div class="layout single">
-  <main class="content">
-    <h1 class="page-title">Our Work</h1>
-    <p>MOSAIC (Multimodal Organizer for Story Analysis, Imagery, and Comprehension) is an AI-powered storytelling tool. It helps writers organize their ideas into a story, write together with classmates, and turn their own words into comics.</p>
-    <p>MOSAIC is used in a comic literacy course at Stanford University's Cardinal Academy.</p>
-    <h2>Publications</h2>
-    <p class="links">
-      <a href="files/mosaic-paper.pdf">Paper (PDF)</a>
-      <a href="files/mosaic-poster.pdf">Poster (PDF)</a>
-    </p>
-  </main>
-</div>
+<main id="main">
+  <div class="wrap page">
+    <a class="back-link" href="index.html#work" data-back><span aria-hidden="true">&larr;</span> Back</a>
+    <h1>Our Work</h1>
+    <article class="pub">
+      <img class="pub-thumb" src="images/pub-mosaic.jpg" width="1000" height="686" alt="">
+      <div>
+        <h3 class="pub-title">MOSAIC: Supporting Collaborative Storytelling and Creative Authorship for Adults with Intellectual Disabilities</h3>
+        <p class="pub-authors">Lana Do*, Gio Jung* and Alexander Mario Blum <span class="pub-note">(*equal contribution)</span></p>
+        <p class="pub-venue">Under review at IUI 2027</p>
+        <p class="pub-desc">An AI-assisted storytelling tool that combines narrative scaffolding, collaborative writing and comic generation, used in a comic literacy course at Stanford University&rsquo;s Cardinal Academy.</p>
+        <p class="pub-links">
+          <a href="files/MOSAIC_iui_paper.pdf">[Paper]</a>
+          <a href="files/MOSAIC_iui_poster.pdf">[Poster]</a>
+        </p>
+      </div>
+    </article>
+  </div>
+</main>
 
-<footer><div class="inner">&copy; 2026 MOSAIC</div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Mosaic Cognition LLC</span>
+  </div>
+</footer>
 
-<script src="news.js"></script>
+<script src="site.js?v=202611282043"></script>
 </body>
 </html>

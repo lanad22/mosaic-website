@@ -3,34 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>News | MOSAIC</title>
-  <meta name="description" content="MOSAIC: collaborative storytelling and comic creation for neurodivergent learners.">
-  <link rel="stylesheet" href="style.css">
+  <title>News | Mosaic Cognition</title>
+  <meta name="description" content="News and events from Mosaic Cognition.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%231A1715'/><text x='32' y='49' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='46' fill='%23F4ECD8'>M</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=202611282043">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <div class="inner">
-    <a class="site-name" href="index.html">MOSAIC</a>
-    <nav class="tabs" aria-label="Main">
-      <a href="index.html">Home</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Mosaic Cognition home"><span class="brand-m" aria-hidden="true">M</span>Mosaic Cognition</a>
+    <nav aria-label="Main">
       <a href="work.html">Our Work</a>
-      <a href="team.html">Team</a>
       <a href="news.html" aria-current="page">News</a>
-      <a href="contact.html">Contact</a>
+      <a href="team.html">Team</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<div class="layout single">
-  <main class="content">
-    <h1 class="page-title">News</h1>
-    <div class="news-full" data-news="all"></div>
-  </main>
-</div>
+<main id="main">
+  <div class="wrap page">
+    <a class="back-link" href="index.html#news" data-back><span aria-hidden="true">&larr;</span> Back</a>
+    <h1>News</h1>
+    <div class="news-list" data-news="all"></div>
+  </div>
+</main>
 
-<footer><div class="inner">&copy; 2026 MOSAIC</div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Mosaic Cognition LLC</span>
+  </div>
+</footer>
 
-<script src="news.js"></script>
+<script src="news.js?v=202611282043"></script>
+<script src="site.js?v=202611282043"></script>
 </body>
 </html>

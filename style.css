@@ -1,102 +1,322 @@
+/* ===== Mosaic Cognition ===== */
+:root {
+  --paper: #f8f5ef;
+  --ink: #1d1c19;
+  --muted: #5c5850;
+  --rule: #d9d4ca;
+  --rust: #8a4231;
+  --sage: #cbd5c4;
+  --forest: #323c34;
+  --sand: #dfcbab;
+  --blush: #ebded1;
+  --cream: #fbf8f3;
+  --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --wrap: 1120px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: #fff;
-  color: #222;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: #1a4fa0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: 8px; top: -48px; background: var(--ink); color: var(--paper); padding: 8px 14px; z-index: 10; }
+.skip:focus { top: 8px; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 
-/* Top bar with tabs */
-.topbar { border-bottom: 1px solid #e5e5e5; }
-.topbar .inner {
-  max-width: 1040px; margin: 0 auto; padding: 0 16px;
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.05; }
+h2 { font-size: clamp(30px, 4vw, 44px); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ink); color: var(--paper);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  padding: 11px 18px; border-radius: 2px;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); background: #000; }
+
+/* ---- Header (stays at the top while scrolling) ---- */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--paper); }
+main [id] { scroll-margin-top: 96px; }
+.site-header .wrap {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px;
+  padding-top: 18px; padding-bottom: 14px;
+  border-bottom: 3px solid var(--rule);
 }
-.site-name { font-weight: bold; font-size: 1.3rem; color: #222; text-decoration: none; letter-spacing: .03em; padding: 14px 0; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.tabs a { color: #555; text-decoration: none; font-size: 16px; padding: 16px 0 13px; border-bottom: 3px solid transparent; }
-.tabs a:hover { color: #222; }
-.tabs a[aria-current="page"] { color: #222; border-bottom-color: #1a4fa0; }
-
-/* Cover (home page). Put a photo at images/cover.jpg. */
-.cover {
-  min-height: 380px;
-  background: #3d4a5c url("images/cover.jpg") center / cover no-repeat;
-  display: flex;
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 20px; text-decoration: none; }
+/* The M mark from the MOSAIC app */
+.brand-m {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none;
+  background: #1a1a1a; color: #f6f1e7; font: italic 900 18px/1 "Playfair Display", "Times New Roman", serif;
 }
-.cover .inner {
-  width: 100%; max-width: 1040px; margin: 0 auto; padding: 32px 16px;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.site-header nav a {
+  font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent;
 }
-.cover-text { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
-.cover h1 { font-size: 2.6rem; margin: 0; line-height: 1.1; }
-.cover-text p { margin: 6px 0 0; font-size: 1.1rem; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"], .site-header nav a.is-active { border-bottom-color: var(--ink); }
 
-/* News card on the cover */
-.cover-news {
-  width: 300px; flex-shrink: 0; align-self: center;
-  background: rgba(255,255,255,.95); color: #222;
-  border-radius: 6px; padding: 16px 18px;
-  box-shadow: 0 4px 18px rgba(0,0,0,.18);
+/* ---- Hero ---- */
+.hero { padding: 56px 0 56px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.hero h1 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.01em; line-height: 1.12; text-wrap: balance; max-width: 26ch; }
+.hero-side p { margin: 0 0 20px; color: var(--muted); max-width: 42ch; font-size: 16px; }
+
+/* Panel composition */
+.panels {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr;
+  gap: 5px; height: clamp(260px, 32vw, 380px); margin-bottom: 96px;
 }
-.cover-news h2 { margin: 0 0 10px; font-size: 1.05rem; }
-.cover-news .news { margin-bottom: 14px; }
-.cover-news .news.upcoming { padding: 10px 12px; }
-.cover-news .news p.text { font-size: 15px; }
-.cover-news .more { font-size: 15px; }
-
-/* Page layout: content + news sidebar */
-.layout {
-  max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px;
-  display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px;
+.panel { position: relative; overflow: hidden; }
+/* Each image sits on its block's colour with a thin, even margin. The paper
+   colour behind the image matches the screenshot's own background, so any
+   letterboxing from object-fit: contain is invisible. */
+.panel img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  padding: 24px; object-fit: contain; background-clip: content-box;
 }
-.layout.single { grid-template-columns: minmax(0, 1fr); }
-h1.page-title { font-size: 2rem; margin: 0 0 16px; }
-h2 { font-size: 1.3rem; margin: 32px 0 8px; }
-.content > h2:first-child { margin-top: 0; }
-.muted { color: #666; }
-.links a { margin-right: 20px; }
+.panels .p2 img { background-color: rgb(241, 237, 225); }
+.panels .p4 img { background-color: rgb(251, 247, 238); }
 
-aside.sidebar { border-left: 1px solid #e5e5e5; padding-left: 24px; }
-aside.sidebar h2 { margin: 0 0 14px; font-size: 1.1rem; }
-.sidebar .more { font-size: 15px; }
-
-/* News items */
-.news { margin: 0 0 22px; }
-.news.upcoming { background: #f5f8fd; border-left: 3px solid #1a4fa0; padding: 12px 14px; }
-.news h3 { margin: 2px 0 4px; font-size: 1.05rem; }
-.news p { margin: 0 0 4px; }
-.news-date { font-size: 14px; color: #666; }
-.news .meta { font-size: 15px; color: #666; }
-.badge { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 12px; background: #eee; color: #555; }
-.badge.soon { background: #1a4fa0; color: #fff; }
-.sidebar .news p.text { font-size: 16px; }
-.news-full .news { border-bottom: 1px solid #eee; padding-bottom: 20px; }
-.news-full .news.upcoming { border-bottom: none; }
-.news-full .news h3 { font-size: 1.25rem; }
-
-/* Team */
-.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; }
-.person { text-align: center; }
-.photo {
-  position: relative; width: 150px; height: 150px; margin: 0 auto 12px;
-  border-radius: 50%; overflow: hidden; background: #e9e9e9; color: #888;
-  display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+/* Sage block: the five narrative roles as rows, styled like the app's story breakdown */
+.panels .p3 { container-type: inline-size; }
+.grammar {
+  position: absolute; inset: 20px; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: clamp(5px, 3cqw, 9px);
 }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.person b { display: block; }
-.person span { color: #666; font-size: 16px; }
+.grammar li {
+  flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  background: #fbf7ee; border: 1.5px solid #1a1a1a; box-shadow: 2px 2px 0 #1a1a1a;
+  font: 700 clamp(8px, 3.6cqw, 11px)/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: .08em; text-transform: uppercase; color: #1a1a1a;
+}
+.grammar b { color: #c85a3c; font-size: 1.2em; }
+.grammar li::after { content: ""; flex: 1; height: 2px; margin-left: 4px; background: #c9c3b6; }
+.panels .p1 { grid-row: 1 / 3; background: var(--sand); }
 
-footer { border-top: 1px solid #e5e5e5; }
-footer .inner { max-width: 1040px; margin: 0 auto; padding: 22px 16px 36px; font-size: 15px; color: #777; }
+/* Big panel: the MOSAIC cover (same marks and colours as the app's sign-in) */
+.panels .cover {
+  background: #1a1a1a; color: #f6f1e7;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 32px;
+}
+.cover-dots {
+  position: absolute; top: 24px; right: 24px; bottom: 24px; width: 36%;
+  background: radial-gradient(circle, rgba(246, 241, 231, .2) 0 4px, transparent 4.6px) 0 0 / 18px 18px;
+}
+.cover-brand { position: relative; display: flex; align-items: center; gap: 12px; }
+.cover-m {
+  display: grid; place-items: center; width: 42px; height: 42px; flex: none;
+  background: #f6f1e7; color: #1a1a1a;
+  font: italic 900 24px/1 "Playfair Display", "Times New Roman", serif;
+}
+.cover-name {
+  display: block; font: 900 26px/1 "Playfair Display", "Times New Roman", serif; letter-spacing: -.02em;
+}
+.cover-tag, .cover-vol {
+  display: block; font: 700 10px/1 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: .3em; color: #c85a3c;
+}
+.cover-tag { margin-top: 6px; }
+.cover-vol { position: relative; font-size: 11px; letter-spacing: .25em; }
+.panels .p2 { background: var(--rust); }
+.panels .p3 { background: var(--sage); }
+.panels .p4 { grid-column: 3; grid-row: 1 / 3; background: var(--forest); }
 
+/* ---- Section titles link to their own page ---- */
+.section-title { margin-bottom: 28px; }
+.section-title a { text-decoration: none; }
+.section-title a:hover { color: var(--rust); }
+/* Link under each homepage section to its page */
+.section-more {
+  display: flex; justify-content: flex-end; width: fit-content; margin: 16px 0 0 auto; padding: 4px 0 4px 12px;
+  font-size: 30px; line-height: 1; text-decoration: none; color: var(--rust);
+}
+.section-more span { display: block; transition: transform .2s ease; }
+.section-more:hover { color: var(--ink); }
+.section-more:hover span { transform: translateX(4px); }
+
+/* ---- Pages opened from a section title ---- */
+.page { padding-top: 40px; padding-bottom: 96px; }
+.page h1 { font-size: clamp(48px, 7vw, 80px); margin-bottom: 36px; }
+.back-link {
+  display: inline-flex; align-items: baseline; gap: 8px; margin-bottom: 20px;
+  font-size: 15px; font-weight: 500; text-decoration: none; color: var(--muted);
+}
+.back-link span { color: var(--rust); transition: transform .2s ease; }
+.back-link:hover { color: var(--ink); }
+.back-link:hover span { transform: translateX(-4px); }
+
+/* ---- Our Work: research areas + MOSAIC comic tiles ---- */
+.work { margin-bottom: 104px; }
+.feature {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center;
+  background: var(--forest); color: var(--cream);
+}
+/* Four comic tiles: each turns between a colour cover and its panel */
+.tiles {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  gap: 4px; padding: 4px; aspect-ratio: 1.75;
+}
+.tile {
+  position: relative; display: block; padding: 0; margin: 0; border: 0; background: none;
+  perspective: 900px; cursor: pointer;
+}
+.tile:focus-visible { outline-offset: -3px; }
+.face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+.face.art { transform: rotateY(180deg); }
+.tile.open .face.art { transform: rotateY(0deg); }
+.tile.open .face.cover { transform: rotateY(-180deg); }
+.t3 .face, .t4 .face { transition-delay: .1s; }
+.face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t1 .cover { background: var(--sand); }
+.t2 .cover { background: var(--sage); }
+.t3 .cover { background: var(--rust); }
+.t4 .cover { background: var(--cream); }
+.feature-body { padding: 48px 56px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.feature h3 { font-size: clamp(36px, 4.4vw, 52px); letter-spacing: -.01em; margin-bottom: 20px; }
+.feature p { margin: 0; font-size: 16px; line-height: 1.65; max-width: 48ch; }
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 48px; margin-bottom: 48px; }
+.study ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.study li {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 6px 16px; align-items: baseline;
+  padding: 20px 0; border-bottom: 1px solid var(--rule);
+}
+.study .n { font-family: var(--serif); font-size: 22px; color: var(--rust); line-height: 1; }
+.study h3 { font-size: 22px; line-height: 1.15; }
+.study li p { grid-column: 2; margin: 0; font-size: 15px; color: var(--muted); max-width: 64ch; }
+
+/* Publications (Our Work page), laid out like lanad22.github.io */
+.pub {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start;
+  padding: 24px 0;
+}
+.pub + .pub { border-top: 1px solid var(--rule); }
+.pub-thumb {
+  width: 100%; height: auto;
+  background: #fff; border: 1px solid var(--rule); border-radius: 2px;
+}
+.pub-title { font-family: var(--sans); font-size: 17px; font-weight: 600; line-height: 1.4; margin: 0 0 6px; }
+.pub-authors { margin: 0 0 4px; font-size: 15px; color: var(--muted); }
+.pub-note { font-size: 13px; }
+.pub-venue { margin: 0 0 8px; font-size: 14px; font-style: italic; color: var(--muted); }
+.pub-desc { margin: 0 0 8px; font-size: 15px; max-width: 70ch; }
+.pub-links { margin: 0; font-size: 14px; font-weight: 500; }
+.pub-links a { margin-right: 14px; text-underline-offset: 3px; }
+
+/* ---- News ---- */
+.home-news { margin-bottom: 104px; }
+.news-list { display: grid; gap: 12px; }
+.news {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 32px; align-items: center;
+  padding: 24px; background: var(--blush);
+}
+.news:not(.upcoming) { background: none; border-top: 1px solid var(--rule); padding: 24px 0; }
+.news-when {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  aspect-ratio: 1; background: var(--forest); color: var(--cream);
+}
+.news:not(.upcoming) .news-when { background: var(--rule); color: var(--ink); }
+.news-when .m { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.news-when .d { font-family: var(--serif); font-size: 52px; line-height: .95; }
+.news-when .w { font-size: 13px; opacity: .75; }
+.news .news-status { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--rust); }
+.news-status:empty { display: none; }
+.news h3 { font-size: 30px; margin: 0 0 8px; }
+.news p { margin: 0 0 6px; color: var(--muted); }
+.news .text { max-width: 60ch; }
+.news .meta { font-size: 14px; margin: 0; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Founders: three columns; expanded, three rows with bios ---- */
+.founders { margin-bottom: 96px; }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.portrait { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 14px; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person:nth-child(1) .portrait { background: var(--sand); }
+.person:nth-child(2) .portrait { background: var(--sage); }
+.person:nth-child(3) .portrait { background: var(--blush); }
+.person h3 { font-size: 20px; line-height: 1.2; }
+.person > p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.team-rows .person {
+  display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 40px; align-items: center;
+  padding: 32px 0;
+}
+.team-rows .person:first-child { padding-top: 0; }
+.team-rows .person + .person { border-top: 1px solid var(--rule); }
+.team-rows .portrait { margin: 0; }
+.team-rows h2 { font-size: 32px; }
+.team-rows p { margin: 12px 0 0; max-width: 62ch; }
+.team-rows .role { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.team-rows a { text-underline-offset: 3px; }
+.team-rows .links { margin-top: 16px; font-weight: 500; }
+.team-rows .links span { margin: 0 8px; color: var(--muted); }
+
+/* ---- Contact ---- */
+.contact { border-top: 3px solid var(--rule); padding: 72px 0 80px; text-align: center; }
+.contact h2 { font-size: clamp(40px, 5vw, 56px); margin-bottom: 14px; }
+.contact p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.emails { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; }
+.emails a { font-size: 15px; text-underline-offset: 4px; }
+
+/* ---- Footer ---- */
+.site-footer .wrap {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  border-top: 1px solid var(--rule); padding-top: 22px; padding-bottom: 40px;
+  font-size: 12px; color: var(--muted);
+}
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* ---- Small screens ---- */
 @media (max-width: 820px) {
-  .layout { grid-template-columns: 1fr; gap: 40px; }
-  aside.sidebar { border-left: none; border-top: 1px solid #e5e5e5; padding: 24px 0 0; }
-  .cover { min-height: 0; }
-  .cover .inner { flex-direction: column; align-items: stretch; padding: 40px 16px 24px; }
-  .cover-news { width: auto; }
-  .cover h1 { font-size: 2rem; }
+  .wrap { padding: 0 16px; }
+  main [id] { scroll-margin-top: 110px; }
+  .hero { padding: 40px 0; }
+  .hero-grid, .study, .feature { grid-template-columns: 1fr; }
+  .study { gap: 8px; }
+  .study li { grid-template-columns: 32px minmax(0, 1fr); }
+  .study h3 { font-size: 21px; }
+  .hero-grid { gap: 20px; }
+  .panels { margin-bottom: 72px; height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .panels .p1 { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 1.6; }
+  .panels .cover { padding: 24px; }
+  .cover-dots { top: 18px; right: 18px; bottom: 18px; width: 26%; }
+  .panels .p2, .panels .p3 { aspect-ratio: 1; }
+  .panels .p4 { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 1.3; }
+  .panel img { padding: 16px; }
+  .work, .home-news, .founders { margin-bottom: 72px; }
+  .feature-body { padding: 28px 24px 32px; }
+  .news { grid-template-columns: 84px minmax(0, 1fr); gap: 20px; align-items: start; padding: 20px; }
+  .news .btn { grid-column: 2; justify-self: start; }
+  .news-when .d { font-size: 40px; }
+  .news h3 { font-size: 24px; }
+  .people { grid-template-columns: 1fr 1fr; }
+  .team-rows .person { grid-template-columns: 1fr; gap: 16px; }
+  .pub { grid-template-columns: 1fr; gap: 14px; }
+  .pub-thumb { max-width: 320px; }
+}
+@media (max-width: 520px) {
+  .people { grid-template-columns: 1fr; }
+  .site-header nav { gap: 4px 16px; }
+  .site-header nav a { letter-spacing: .06em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .face, .section-more span, .back-link span { transition: none; }
 }

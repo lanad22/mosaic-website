@@ -1,7 +1,7 @@
 // ===== NEWS =====
 // To add news, put a new entry in this list (order doesn't matter, newest shows first).
 //   date:  "YYYY-MM-DD"
-//   event: true  -> shows a countdown badge and an "Add to calendar" link until the day passes
+//   event: true  -> shows a countdown and an "Add to calendar" button until the day passes
 const NEWS = [
   {
     date: "2026-12-03",
@@ -29,28 +29,35 @@ const NEWS = [
     return "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
   }
 
+  // Each item: a date tile (month, day, weekday), the details, and for upcoming
+  // events an "Add to calendar" button.
   function render(n) {
     const d = new Date(n.date + "T00:00:00");
     const days = Math.round((d - today) / 86400000);
     const upcoming = n.event && days >= 0;
-    let badge = "";
-    if (n.event) {
-      badge = days > 1 ? `<span class="badge soon">In ${days} days</span>`
-            : days === 1 ? `<span class="badge soon">Tomorrow</span>`
-            : days === 0 ? `<span class="badge soon">Today</span>`
-            : `<span class="badge">Past event</span>`;
-    }
-    let meta = n.where ? esc(n.where) : "";
-    if (upcoming) meta += (meta ? " · " : "") + `<a href="${icsLink(n)}" download="mosaic-${n.date}.ics">Add to calendar</a>`;
+    const status = !n.event ? ""
+      : days > 1 ? `In ${days} days`
+      : days === 1 ? "Tomorrow"
+      : days === 0 ? "Today"
+      : "Past event";
+    const month = d.toLocaleDateString("en-US", { month: "short" });
+    const weekday = d.toLocaleDateString("en-US", { weekday: "short" });
     return `<article class="news ${upcoming ? "upcoming" : ""}">
-        <div class="news-date">${fmt(d)}${badge}</div>
-        <h3>${esc(n.title)}</h3>
-        <p class="text">${esc(n.text)}</p>
-        ${meta ? `<p class="meta">${meta}</p>` : ""}
+        <div class="news-when" aria-hidden="true">
+          <span class="m">${month}</span><span class="d">${d.getDate()}</span><span class="w">${weekday}</span>
+        </div>
+        <div class="news-body">
+          <p class="news-status"><span class="sr-only">${fmt(d)}${status ? ". " : ""}</span>${status}</p>
+          <h3>${esc(n.title)}</h3>
+          <p class="text">${esc(n.text)}</p>
+          ${n.where ? `<p class="meta">${esc(n.where)}</p>` : ""}
+        </div>
+        ${upcoming ? `<a class="btn" href="${icsLink(n)}" download="mosaic-${n.date}.ics">Add to calendar</a>` : ""}
       </article>`;
   }
 
   const sorted = NEWS.slice().sort((a, b) => b.date.localeCompare(a.date));
+  // data-news="N" shows the newest N items; data-news="all" shows everything.
   document.querySelectorAll("[data-news]").forEach(el => {
     const limit = parseInt(el.getAttribute("data-news"), 10) || sorted.length;
     el.innerHTML = sorted.slice(0, limit).map(render).join("") || "<p class='muted'>No news yet.</p>";
